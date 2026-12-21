@@ -28,3 +28,13 @@ def delete_booking(booking_id, token):
             "Cookie": f"token={token}"
         }
     )
+def put_booking(booking_id, body, token):
+    return requests.put(
+        configuration.URL_SERVICE + configuration.BOOKING_PATH + f"/{booking_id}",
+        json=body,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Cookie": f"token={token}"
+        }
+    )
